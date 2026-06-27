@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maxcare Tours & Travels | মাক্সকারে ট্যুরস & ট্রাভেলস</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal:    #0D4F5C;
+    --teal-l:  #1a7a8e;
+    --saffron: #E8860A;
+    --saffron-l: #f5a234;
+    --cream:   #F7F4EE;
+    --sand:    #D4C5A9;
+    --char:    #1A1A2E;
+    --white:   #ffffff;
+    --glass:   rgba(13,79,92,0.72);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--char);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(13,79,92,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(232,134,10,0.25);
+    transition: padding .3s;
+  }
+  .nav-brand { display: flex; flex-direction: column; gap: 0; }
+  .nav-brand .en { font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--white); letter-spacing: .04em; }
+  .nav-brand .bn { font-family: 'Hind Siliguri', sans-serif; font-size: .72rem; color: var(--saffron-l); letter-spacing: .02em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,.82); text-decoration: none; font-size: .88rem; font-weight: 500; letter-spacing: .03em; transition: color .2s; }
+  .nav-links a:hover { color: var(--saffron-l); }
+  .nav-cta {
+    background: var(--saffron); color: var(--white);
+    padding: .55rem 1.4rem; border-radius: 50px;
+    font-size: .85rem; font-weight: 600; text-decoration: none;
+    letter-spacing: .04em; transition: background .2s, transform .15s;
+  }
+  .nav-cta:hover { background: var(--saffron-l); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; overflow: hidden; padding-top: 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #0a3540 0%, #0D4F5C 40%, #1a3a5c 75%, #0D3045 100%);
+  }
+  /* Decorative travel-map grid overlay */
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(255,255,255,.04) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(255,255,255,.04) 60px);
+    background-size: 60px 60px;
+  }
+  .hero-shapes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .shape {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,134,10,.18) 0%, transparent 70%);
+  }
+  .shape1 { width: 600px; height: 600px; top: -200px; right: -150px; }
+  .shape2 { width: 400px; height: 400px; bottom: -100px; left: -100px; background: radial-gradient(circle, rgba(26,122,142,.3) 0%, transparent 70%); }
+
+  .hero-content { position: relative; z-index: 2; max-width: 780px; padding: 0 1.5rem; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(232,134,10,.15); border: 1px solid rgba(232,134,10,.35);
+    color: var(--saffron-l); padding: .35rem 1rem; border-radius: 50px;
+    font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp .7s ease both;
+  }
+  .hero-eyebrow::before { content: '✈'; font-size: .9rem; }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 700; line-height: 1.12;
+    color: var(--white); margin-bottom: .5rem;
+    animation: fadeUp .7s .15s ease both;
+  }
+  .hero-title span { color: var(--saffron); }
+  .hero-title-bn {
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: rgba(255,255,255,.55); margin-bottom: 1.6rem;
+    animation: fadeUp .7s .25s ease both;
+  }
+  .hero-sub {
+    font-size: 1.05rem; color: rgba(255,255,255,.72); line-height: 1.7;
+    max-width: 560px; margin: 0 auto 2.5rem;
+    animation: fadeUp .7s .35s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp .7s .45s ease both;
+  }
+  .btn-primary {
+    background: var(--saffron); color: var(--white);
+    padding: .85rem 2.2rem; border-radius: 50px;
+    font-size: .95rem; font-weight: 600; text-decoration: none; letter-spacing: .03em;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 6px 24px rgba(232,134,10,.35);
+  }
+  .btn-primary:hover { background: var(--saffron-l); transform: translateY(-2px); box-shadow: 0 10px 32px rgba(232,134,10,.45); }
+  .btn-ghost {
+    background: rgba(255,255,255,.1); color: var(--white); border: 1px solid rgba(255,255,255,.3);
+    padding: .85rem 2.2rem; border-radius: 50px;
+    font-size: .95rem; font-weight: 500; text-decoration: none; letter-spacing: .03em;
+    transition: background .2s, transform .15s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,.2); transform: translateY(-2px); }
+
+  .hero-stats {
+    position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 3rem; z-index: 2;
+    animation: fadeUp .7s .6s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Cinzel', serif; font-size: 2rem; font-weight: 700; color: var(--saffron); line-height: 1; }
+  .stat-label { font-size: .75rem; color: rgba(255,255,255,.6); text-transform: uppercase; letter-spacing: .06em; margin-top: .25rem; }
+  .stat-div { width: 1px; background: rgba(255,255,255,.2); align-self: stretch; }
+
+  /* ── FLOATING DESTINATION CARDS ── */
+  .dest-float {
+    position: absolute; z-index: 3;
+    background: rgba(255,255,255,.08); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.15); border-radius: 14px;
+    padding: .75rem 1rem; display: flex; align-items: center; gap: .65rem;
+    color: white; font-size: .82rem; font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    animation: float 4s ease-in-out infinite;
+  }
+  .dest-float .dest-icon { font-size: 1.4rem; }
+  .dest-float .dest-info .place { font-weight: 600; }
+  .dest-float .dest-info .price { color: var(--saffron-l); font-size: .75rem; }
+  .df1 { top: 22%; left: 5%; animation-delay: 0s; }
+  .df2 { top: 35%; right: 5%; animation-delay: 1.2s; }
+  .df3 { bottom: 22%; left: 8%; animation-delay: 2.4s; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 6rem 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+  .section-label {
+    font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--saffron); margin-bottom: .75rem;
+  }
+  .section-title {
+    font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700; color: var(--char); line-height: 1.2; margin-bottom: 1rem;
+  }
+  .section-sub { font-size: 1rem; color: #555; line-height: 1.7; max-width: 520px; }
+
+  /* ── SERVICES ── */
+  .services { background: var(--white); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem; margin-top: 3.5rem;
+  }
+  .service-card {
+    background: var(--cream); border-radius: 18px; padding: 2rem 1.75rem;
+    border: 1px solid rgba(0,0,0,.06);
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--saffron));
+    transform: scaleX(0); transform-origin: left; transition: transform .3s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(13,79,92,.12); border-color: transparent; }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon { font-size: 2.2rem; margin-bottom: 1.1rem; display: block; }
+  .service-title { font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 600; color: var(--teal); margin-bottom: .6rem; }
+  .service-desc { font-size: .88rem; color: #666; line-height: 1.65; }
+
+  /* ── DESTINATIONS ── */
+  .destinations { background: var(--char); }
+  .destinations .section-title { color: var(--white); }
+  .destinations .section-label { color: var(--saffron); }
+  .destinations .section-sub { color: rgba(255,255,255,.6); }
+  .dest-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem; margin-top: 3.5rem;
+  }
+  .dest-card {
+    border-radius: 18px; overflow: hidden; position: relative;
+    aspect-ratio: 4/5; cursor: pointer;
+    transition: transform .3s;
+  }
+  .dest-card:first-child { grid-row: span 2; aspect-ratio: auto; }
+  .dest-card:hover { transform: scale(1.02); }
+  .dest-bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    transition: transform .4s;
+  }
+  .dest-card:hover .dest-bg { transform: scale(1.08); }
+  .dest-bg.bg1 { background: linear-gradient(145deg, #1a6b4a, #2e9e6f, #4ab885); }
+  .dest-bg.bg2 { background: linear-gradient(145deg, #c1440e, #e67a3a, #f0a060); }
+  .dest-bg.bg3 { background: linear-gradient(145deg, #1a3a7a, #2456b0, #4a7fd4); }
+  .dest-bg.bg4 { background: linear-gradient(145deg, #6a1a8a, #9932cc, #c060e0); }
+  .dest-bg.bg5 { background: linear-gradient(145deg, #1a5a6a, #2a8a9e, #50b0c8); }
+  /* SVG landscape illustrations */
+  .dest-bg.bg1::after { content: '🌿'; font-size: 5rem; position: absolute; bottom: 20%; right: 10%; opacity: .3; }
+  .dest-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.1) 55%, transparent 100%);
+  }
+  .dest-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.4rem; }
+  .dest-tag {
+    display: inline-block; background: var(--saffron); color: white;
+    font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    padding: .22rem .65rem; border-radius: 50px; margin-bottom: .5rem;
+  }
+  .dest-name { font-family: 'Cinzel', serif; font-size: 1.15rem; font-weight: 600; color: white; }
+  .dest-name-large { font-size: 1.5rem; }
+  .dest-from { font-size: .78rem; color: rgba(255,255,255,.75); margin-top: .2rem; }
+
+  /* ── WHY US ── */
+  .why { background: var(--cream); }
+  .why-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .why-visual {
+    position: relative; border-radius: 24px; overflow: hidden;
+    background: linear-gradient(145deg, var(--teal) 0%, #0a2d3a 100%);
+    padding: 3rem 2.5rem; min-height: 420px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .why-visual-bg {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 70% 30%, rgba(232,134,10,.2) 0%, transparent 55%),
+      radial-gradient(circle at 20% 80%, rgba(26,122,142,.25) 0%, transparent 50%);
+  }
+  .why-compass {
+    position: absolute; top: 2rem; right: 2rem; font-size: 5rem; opacity: .15;
+    animation: spin 20s linear infinite;
+  }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .why-quote {
+    position: relative; z-index: 1;
+    font-family: 'Cinzel', serif; font-size: 1.45rem; font-weight: 600; color: white;
+    line-height: 1.4; margin-bottom: 1.2rem;
+  }
+  .why-quote span { color: var(--saffron); }
+  .why-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50px; padding: .5rem 1.1rem;
+    color: white; font-size: .82rem; font-weight: 500;
+    position: relative; z-index: 1;
+  }
+  .why-points { display: flex; flex-direction: column; gap: 1.6rem; }
+  .why-point { display: flex; gap: 1.2rem; align-items: flex-start; }
+  .why-icon-wrap {
+    flex-shrink: 0; width: 48px; height: 48px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-l));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; box-shadow: 0 4px 14px rgba(13,79,92,.25);
+  }
+  .why-point-title { font-weight: 600; color: var(--char); margin-bottom: .25rem; font-size: .95rem; }
+  .why-point-desc { font-size: .86rem; color: #666; line-height: 1.6; }
+
+  /* ── PROCESS ── */
+  .process { background: var(--white); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2rem; margin-top: 3.5rem; position: relative;
+  }
+  .process-steps::before {
+    content: ''; position: absolute; top: 2rem; left: calc(12.5% + 1.5rem); right: calc(12.5% + 1.5rem);
+    height: 1px; background: linear-gradient(90deg, var(--teal), var(--saffron)); opacity: .35;
+  }
+  .step { text-align: center; padding: 0 .5rem; }
+  .step-num {
+    width: 4rem; height: 4rem; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--teal-l));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: 700; color: white;
+    margin: 0 auto 1.2rem; box-shadow: 0 6px 20px rgba(13,79,92,.28);
+    position: relative; z-index: 1;
+  }
+  .step-title { font-weight: 600; color: var(--char); margin-bottom: .4rem; font-size: .95rem; }
+  .step-desc { font-size: .83rem; color: #777; line-height: 1.6; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--cream); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+  .testi-card {
+    background: var(--white); border-radius: 18px; padding: 1.8rem;
+    border: 1px solid rgba(0,0,0,.06);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .testi-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,.08); }
+  .testi-stars { color: var(--saffron); font-size: 1rem; margin-bottom: 1rem; letter-spacing: .1em; }
+  .testi-text { font-size: .9rem; color: #555; line-height: 1.7; margin-bottom: 1.4rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: .8rem; }
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--saffron));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 700; font-size: .9rem; flex-shrink: 0;
+  }
+  .testi-name { font-weight: 600; font-size: .88rem; color: var(--char); }
+  .testi-loc { font-size: .75rem; color: #999; }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--teal) 0%, #0a2d3a 60%, #1a1a2e 100%);
+    padding: 5rem 0; text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(232,134,10,.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(26,122,142,.2) 0%, transparent 50%);
+  }
+  .cta-banner .container { position: relative; z-index: 1; }
+  .cta-banner h2 { font-family: 'Cinzel', serif; font-size: clamp(1.8rem,4vw,3rem); color: white; margin-bottom: 1rem; }
+  .cta-banner h2 span { color: var(--saffron); }
+  .cta-banner p { color: rgba(255,255,255,.7); margin-bottom: 2.5rem; font-size: 1rem; }
+  .cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; align-items: center; }
+  .phone-badge {
+    display: inline-flex; align-items: center; gap: .6rem;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25);
+    color: white; padding: .85rem 1.8rem; border-radius: 50px;
+    font-size: 1.05rem; font-weight: 600; text-decoration: none;
+    transition: background .2s;
+  }
+  .phone-badge:hover { background: rgba(255,255,255,.2); }
+  .phone-badge .ph-icon { font-size: 1.1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0d1117; color: rgba(255,255,255,.6);
+    padding: 3.5rem 0 2rem;
+  }
+  .footer-inner {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 2.5rem;
+  }
+  .footer-brand .en { font-family: 'Cinzel', serif; font-size: 1.2rem; color: white; }
+  .footer-brand .bn { font-family: 'Hind Siliguri', sans-serif; font-size: .85rem; color: var(--saffron-l); margin-top: .1rem; margin-bottom: 1rem; }
+  .footer-brand p { font-size: .85rem; line-height: 1.7; max-width: 300px; }
+  .footer-brand .addr { margin-top: 1rem; font-size: .8rem; line-height: 1.6; }
+  .footer-col h4 { font-family: 'Cinzel', serif; font-size: .9rem; color: white; margin-bottom: 1rem; letter-spacing: .04em; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+  .footer-col ul li a { color: rgba(255,255,255,.55); text-decoration: none; font-size: .84rem; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--saffron-l); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.08); padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: .78rem;
+  }
+  .footer-bottom span { color: rgba(255,255,255,.35); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links, .nav-cta { display: none; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+    .dest-float { display: none; }
+    .dest-grid { grid-template-columns: 1fr 1fr; }
+    .dest-card:first-child { grid-row: auto; }
+    .why-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .process-steps::before { display: none; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; gap: .5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <span class="en">Maxcare Tours & Travels</span>
+    <span class="bn">মাক্সকারে ট্যুরস & ট্রাভেলস</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <a href="tel:+918910953407" class="nav-cta">📞 Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-shapes">
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+  </div>
+
+  <!-- Floating destination teasers -->
+  <div class="dest-float df1">
+    <span class="dest-icon">🏔️</span>
+    <div class="dest-info">
+      <div class="place">Darjeeling</div>
+      <div class="price">From ₹4,999/person</div>
+    </div>
+  </div>
+  <div class="dest-float df2">
+    <span class="dest-icon">🏖️</span>
+    <div class="dest-info">
+      <div class="place">Puri & Konark</div>
+      <div class="price">From ₹5,499/person</div>
+    </div>
+  </div>
+  <div class="dest-float df3">
+    <span class="dest-icon">🛕</span>
+    <div class="dest-info">
+      <div class="place">Varanasi Special</div>
+      <div class="price">From ₹6,999/person</div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Kolkata's Trusted Travel Partner Since Day One</div>
+    <h1 class="hero-title">Your Journey,<br><span>Perfectly Planned.</span></h1>
+    <p class="hero-title-bn">আপনার স্বপ্নের যাত্রা আমাদের সাথে</p>
+    <p class="hero-sub">
+      From the hills of Darjeeling to the shores of Goa — Maxcare Tours handles every detail so you can simply enjoy the journey.
+    </p>
+    <div class="hero-btns">
+      <a href="tel:+918910953407" class="btn-primary">📞 Call +91 89109 53407</a>
+      <a href="#destinations" class="btn-ghost">Explore Packages ↓</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Happy Families</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Destinations</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Personalised</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-label reveal">What We Offer</div>
+    <h2 class="section-title reveal">Complete Travel Solutions,<br>Under One Roof</h2>
+    <p class="section-sub reveal">From booking your ticket to welcoming you home — we take care of it all.</p>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">🗺️</span>
+        <div class="service-title">Tour Packages</div>
+        <p class="service-desc">Curated domestic and international tour packages for families, couples, and groups. Fixed departure dates and custom itineraries available.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">✈️</span>
+        <div class="service-title">Flight Bookings</div>
+        <p class="service-desc">Domestic and international air tickets at the best fares. We compare across airlines so you don't have to.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🏨</span>
+        <div class="service-title">Hotel Reservations</div>
+        <p class="service-desc">Budget to luxury hotels handpicked for comfort, location, and value. Early check-in and late check-out arranged wherever possible.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🚌</span>
+        <div class="service-title">Transport & Transfers</div>
+        <p class="service-desc">AC cabs, tempo travellers, and bus charters for airport transfers, sightseeing, and outstation journeys — always on time.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🛂</span>
+        <div class="service-title">Visa Assistance</div>
+        <p class="service-desc">Expert guidance for visa applications to popular international destinations. We handle documentation and submission stress for you.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🎒</span>
+        <div class="service-title">Honeymoon Specials</div>
+        <p class="service-desc">Romantic getaways tailored to your taste — Kerala backwaters, Maldives, Shimla, or Bali. Every detail touched with care.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations" id="destinations">
+  <div class="container">
+    <div class="section-label reveal">Popular Packages</div>
+    <h2 class="section-title reveal">Where Will You Go Next?</h2>
+    <p class="section-sub reveal">Popular departures from Kolkata, with best prices and curated itineraries.</p>
+    <div class="dest-grid reveal">
+      <div class="dest-card">
+        <div class="dest-bg bg1">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.18" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="100,20 180,200 20,200" fill="white"/>
+            <polygon points="60,100 140,100 160,200 40,200" fill="white" opacity=".5"/>
+          </svg>
+        </div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <span class="dest-tag">Hill Station</span>
+          <div class="dest-name dest-name-large">Darjeeling &amp;<br>Sikkim</div>
+          <div class="dest-from">From ₹4,999 · 4N/5D</div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-bg bg2">
+          <svg style="position:absolute;bottom:0;left:0;right:0;opacity:.2" viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 40 Q50 0 100 40 Q150 80 200 40 L200 80 L0 80Z" fill="white"/>
+          </svg>
+        </div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <span class="dest-tag">Beach</span>
+          <div class="dest-name">Puri &amp; Konark</div>
+          <div class="dest-from">From ₹5,499 · 3N/4D</div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-bg bg3"></div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <span class="dest-tag">International</span>
+          <div class="dest-name">Thailand &amp; Bali</div>
+          <div class="dest-from">From ₹34,999 · 6N/7D</div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-bg bg4"></div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <span class="dest-tag">Pilgrimage</span>
+          <div class="dest-name">Char Dham</div>
+          <div class="dest-from">From ₹18,999 · 10N/11D</div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-bg bg5"></div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <span class="dest-tag">Backwaters</span>
+          <div class="dest-name">Kerala</div>
+          <div class="dest-from">From ₹9,999 · 5N/6D</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="why-inner">
+      <div class="why-visual reveal">
+        <div class="why-visual-bg"></div>
+        <div class="why-compass">🧭</div>
+        <p class="why-quote">We don't just book trips.<br>We craft <span>memories</span> that last a lifetime.</p>
+        <div class="why-badge">✅ Trusted by 500+ Kolkata Families</div>
+      </div>
+      <div class="why-points">
+        <div class="section-label reveal">Why Choose Us</div>
+        <h2 class="section-title reveal" style="margin-bottom: 2rem;">The Maxcare<br>Difference</h2>
+        <div class="why-point reveal">
+          <div class="why-icon-wrap">🤝</div>
+          <div>
+            <div class="why-point-title">Personal Attention, Every Time</div>
+            <p class="why-point-desc">A dedicated travel consultant handles your booking from inquiry to return — no bots, no hold music.</p>
+          </div>
+        </div>
+        <div class="why-point reveal">
+          <div class="why-icon-wrap">💰</div>
+          <div>
+            <div class="why-point-title">No Hidden Charges</div>
+            <p class="why-point-desc">Our quotes are transparent. What we quote is what you pay. No last-minute surprises.</p>
+          </div>
+        </div>
+        <div class="why-point reveal">
+          <div class="why-icon-wrap">📍</div>
+          <div>
+            <div class="why-point-title">Local Kolkata Expertise</div>
+            <p class="why-point-desc">Based in Satgachi, we know the needs of Bengali families — preferred timings, festival seasons, vegetarian preferences.</p>
+          </div>
+        </div>
+        <div class="why-point reveal">
+          <div class="why-icon-wrap">📞</div>
+          <div>
+            <div class="why-point-title">24/7 Trip Support</div>
+            <p class="why-point-desc">On the road and need help? We're a phone call away at any hour — before, during, and after your trip.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="section-label reveal">How It Works</div>
+      <h2 class="section-title reveal">Travel Made Simple</h2>
+    </div>
+    <div class="process-steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <div class="step-title">Tell Us Your Dream</div>
+        <p class="step-desc">Call or message us with your destination, dates, and budget. No commitment needed yet.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <div class="step-title">We Build Your Itinerary</div>
+        <p class="step-desc">Our team crafts a detailed, personalised plan with accommodation, transport, and activities.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <div class="step-title">Confirm & Pay Easily</div>
+        <p class="step-desc">Review, approve, and confirm with a small advance. Balance is due before departure.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">4</div>
+        <div class="step-title">Pack Bags & Go!</div>
+        <p class="step-desc">We handle all confirmations and send you everything on WhatsApp. You just show up and enjoy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-label reveal">What Travellers Say</div>
+    <h2 class="section-title reveal">Real Stories,<br>Real Journeys</h2>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Maxcare organised our Darjeeling trip perfectly. The hotel was exactly as shown, and the cab driver was punctual throughout. Will definitely book again for our Goa trip!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SD</div>
+          <div>
+            <div class="testi-name">Subhrajit Das</div>
+            <div class="testi-loc">Salt Lake, Kolkata</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Our Kerala honeymoon package was absolutely dreamy. The houseboat stay was magical. Maxcare took care of every little detail and we didn't have to worry about anything."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">PM</div>
+          <div>
+            <div class="testi-name">Priya & Mihir Sen</div>
+            <div class="testi-loc">Behala, Kolkata</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Booked our Char Dham yatra through Maxcare. They understood our family's religious preferences and arranged vegetarian meals throughout. Very trustworthy service."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RB</div>
+          <div>
+            <div class="testi-name">Ratna Banerjee</div>
+            <div class="testi-loc">Dum Dum, Kolkata</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner" id="contact">
+  <div class="container">
+    <h2>Ready to <span>Start Your Journey?</span></h2>
+    <p>Call us now or walk into our Satgachi office — we're here to plan your perfect trip.</p>
+    <div class="cta-row">
+      <a href="tel:+918910953407" class="btn-primary" style="font-size:1.05rem; padding: 1rem 2.5rem;">
+        📞 +91 89109 53407
+      </a>
+      <a href="https://wa.me/918910953407?text=Hello!%20I%20want%20to%20enquire%20about%20a%20tour%20package." class="phone-badge" target="_blank">
+        <span class="ph-icon">💬</span> WhatsApp Us
+      </a>
+    </div>
+    <p style="margin-top:1.5rem; font-size:.82rem; color:rgba(255,255,255,.4);">
+      📍 144, Sunil Sen Sarani Rd, Satgachi, Kolkata – 700028
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="en">Maxcare Tours & Travels</div>
+        <div class="bn">মাক্সকারে ট্যুরস & ট্রাভেলস</div>
+        <p>Your trusted travel partner in Kolkata. We make every journey comfortable, memorable, and worry-free.</p>
+        <p class="addr">📍 144, Sunil Sen Sarani Rd, Satgachi<br>Kolkata, West Bengal – 700028<br>📞 +91 89109 53407</p>
+      </div>
+      <div class="footer-col">
+        <h4>Our Services</h4>
+        <ul>
+          <li><a href="#">Tour Packages</a></li>
+          <li><a href="#">Flight Bookings</a></li>
+          <li><a href="#">Hotel Reservations</a></li>
+          <li><a href="#">Transport & Cabs</a></li>
+          <li><a href="#">Visa Assistance</a></li>
+          <li><a href="#">Honeymoon Packages</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Tours</h4>
+        <ul>
+          <li><a href="#">Darjeeling & Sikkim</a></li>
+          <li><a href="#">Puri & Konark</a></li>
+          <li><a href="#">Kerala Backwaters</a></li>
+          <li><a href="#">Char Dham Yatra</a></li>
+          <li><a href="#">Thailand & Bali</a></li>
+          <li><a href="#">Andaman Islands</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Maxcare Tours & Travels. All rights reserved.</span>
+      <span>Made with ❤️ for Kolkata travellers</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Nav shadow on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 50 ? '0 4px 24px rgba(0,0,0,.3)' : 'none';
+  });
+</script>
+</body>
+</html>
